@@ -1,0 +1,17 @@
+# Node/Vite
+node_modules/
+dist/
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Editor/system
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

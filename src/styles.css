@@ -1,0 +1,447 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #e2e8f0;
+  background: #0b1220;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 10% 10%, #1d4ed8 0%, #0f172a 38%, #020617 100%);
+}
+
+.page {
+  min-height: 100vh;
+  padding: 28px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.3px;
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.hero {
+  background: linear-gradient(120deg, rgba(30, 64, 175, 0.85), rgba(14, 165, 233, 0.65));
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
+}
+
+.heroPill {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+  background: #e2e8f0;
+  border-radius: 999px;
+  padding: 7px 12px;
+  white-space: nowrap;
+}
+
+.viewTabs {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tabBtn {
+  margin-top: 0;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: none;
+}
+
+.tabActive {
+  background: linear-gradient(120deg, #2563eb, #0ea5e9);
+}
+
+.gridTwo {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.card {
+  margin-top: 16px;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.82));
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 20px 48px rgba(2, 6, 23, 0.45);
+}
+
+.card h3,
+.card h4 {
+  margin: 0 0 12px;
+  color: #f8fafc;
+}
+
+.inputCard {
+  margin-top: 16px;
+}
+
+.quickCard {
+  margin-top: 16px;
+}
+
+.splitAction {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.twoColumn {
+  grid-template-columns: 1fr 1fr;
+}
+
+label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+  color: #e2e8f0;
+}
+
+textarea,
+select,
+input[type='file'] {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 10px;
+  padding: 11px;
+  font-size: 14px;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.85);
+}
+
+button {
+  margin-top: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #2563eb, #0ea5e9);
+  color: #fff;
+  padding: 10px 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(14, 165, 233, 0.35);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.error {
+  margin-top: 16px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(127, 29, 29, 0.3);
+  color: #fecaca;
+  border: 1px solid rgba(252, 165, 165, 0.45);
+}
+
+.success {
+  margin-top: 16px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(21, 128, 61, 0.25);
+  color: #bbf7d0;
+  border: 1px solid rgba(74, 222, 128, 0.45);
+}
+
+.mono {
+  white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.ingredientList {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ingredientChip {
+  background: rgba(30, 64, 175, 0.22);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #dbeafe;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: rgba(30, 41, 59, 0.85);
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid rgba(100, 116, 139, 0.25);
+  font-size: 14px;
+  color: #e2e8f0;
+}
+
+tbody tr:hover {
+  background: rgba(30, 41, 59, 0.45);
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metricWide {
+  grid-column: span 2;
+}
+
+.metricBox {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metricBox span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.metricBox strong {
+  color: #f8fafc;
+  font-size: 1.1rem;
+}
+
+.decisionYes {
+  color: #86efac !important;
+}
+
+.decisionNo {
+  color: #fca5a5 !important;
+}
+
+.equationBox {
+  margin: 8px 0 14px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(2, 132, 199, 0.1);
+}
+
+.equationBox p {
+  margin: 6px 0;
+}
+
+.equationBox ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.diagnosticsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.modelCard {
+  margin-top: 16px;
+}
+
+.mapToolbar {
+  margin: 12px 0;
+}
+
+.mapStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.diseaseChipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.diseaseChip {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(2, 132, 199, 0.15);
+  color: #bae6fd;
+}
+
+.adminControls {
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr auto;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.adminQueue {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.adminGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.adminActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.secondaryBtn {
+  background: rgba(71, 85, 105, 0.85);
+  box-shadow: none;
+}
+
+.categoryBadge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tone-safe {
+  background: rgba(34, 197, 94, 0.2);
+  color: #bbf7d0;
+  border: 1px solid rgba(74, 222, 128, 0.45);
+}
+
+.tone-moderate {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+}
+
+.tone-high {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fecaca;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+}
+
+.riskBadge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.risk-low {
+  background: rgba(34, 197, 94, 0.2);
+  color: #bbf7d0;
+}
+
+.risk-medium {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fde68a;
+}
+
+.risk-high {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fecaca;
+}
+
+.risk-unknown {
+  background: rgba(148, 163, 184, 0.2);
+  color: #cbd5e1;
+}
+
+.emptyText {
+  color: #94a3b8;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .gridTwo {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    flex-direction: column;
+  }
+
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .metricWide {
+    grid-column: span 1;
+  }
+
+  .diagnosticsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .twoColumn {
+    grid-template-columns: 1fr;
+  }
+
+  .adminControls {
+    grid-template-columns: 1fr;
+  }
+
+  .adminGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .mapStats {
+    grid-template-columns: 1fr;
+  }
+
+  .adminActions {
+    flex-direction: column;
+  }
+}
