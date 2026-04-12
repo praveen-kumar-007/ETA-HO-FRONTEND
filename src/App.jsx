@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 
 const API_BASE = import.meta.env.VITE_API_BASE || 'http://127.0.0.1:8000'
+const ADMIN_KEY_FROM_ENV = import.meta.env.VITE_ADMIN_KEY || ''
 const PROFILES = ['general', 'kids', 'hypertension', 'diabetes']
 const VIEW_MODES = {
   ANALYZER: 'analyzer',
@@ -43,7 +44,7 @@ function App() {
   const [submissionMessage, setSubmissionMessage] = useState('')
   const [submissionError, setSubmissionError] = useState('')
   const [submissionLoading, setSubmissionLoading] = useState(false)
-  const [adminKey, setAdminKey] = useState('')
+  const [adminKey, setAdminKey] = useState(ADMIN_KEY_FROM_ENV)
   const [adminStatusFilter, setAdminStatusFilter] = useState('pending')
   const [adminRows, setAdminRows] = useState([])
   const [adminLoading, setAdminLoading] = useState(false)
