@@ -1,7 +1,7 @@
 :root {
   font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  color: #e2e8f0;
-  background: #0b1220;
+  color: #0f172a;
+  background: #f3f8fb;
 }
 
 * {
@@ -10,48 +10,71 @@
 
 body {
   margin: 0;
-  background: radial-gradient(circle at 10% 10%, #1d4ed8 0%, #0f172a 38%, #020617 100%);
+  background: linear-gradient(180deg, #f8fcff 0%, #eef6fb 100%);
 }
 
 .page {
   min-height: 100vh;
-  padding: 28px;
+  padding: 26px;
 }
 
 .container {
-  max-width: 1120px;
+  max-width: 1160px;
   margin: 0 auto;
 }
 
 h1 {
   margin: 0;
   font-size: 2rem;
-  letter-spacing: 0.3px;
+  color: #0b3a57;
+  letter-spacing: 0.2px;
 }
 
 .subtitle {
   margin-top: 8px;
-  color: #cbd5e1;
-  line-height: 1.45;
+  color: #38556a;
+  line-height: 1.5;
 }
 
 .hero {
-  background: linear-gradient(120deg, rgba(30, 64, 175, 0.85), rgba(14, 165, 233, 0.65));
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: linear-gradient(140deg, #0f4c75 0%, #3282b8 55%, #5fb6df 100%);
+  border: 1px solid rgba(15, 76, 117, 0.25);
   border-radius: 18px;
   padding: 20px;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 16px;
-  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
+  box-shadow: 0 16px 34px rgba(15, 76, 117, 0.22);
+}
+
+.hero h1,
+.hero .subtitle {
+  color: #f8fdff;
+}
+
+.heroMeta {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.heroMetaChip {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ecfeff;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 6px 10px;
 }
 
 .heroPill {
   font-size: 12px;
   font-weight: 700;
-  color: #0f172a;
-  background: #e2e8f0;
+  color: #0f4c75;
+  background: #e8f7ff;
   border-radius: 999px;
   padding: 7px 12px;
   white-space: nowrap;
@@ -66,13 +89,16 @@ h1 {
 
 .tabBtn {
   margin-top: 0;
-  background: rgba(30, 41, 59, 0.85);
-  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #ffffff;
+  border: 1px solid #b9d5e8;
+  color: #1f4962;
   box-shadow: none;
 }
 
 .tabActive {
-  background: linear-gradient(120deg, #2563eb, #0ea5e9);
+  background: linear-gradient(120deg, #0f4c75, #3282b8);
+  color: #ffffff;
+  border-color: transparent;
 }
 
 .gridTwo {
@@ -84,25 +110,17 @@ h1 {
 
 .card {
   margin-top: 16px;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.82));
-  border: 1px solid rgba(100, 116, 139, 0.35);
+  background: #ffffff;
+  border: 1px solid #d3e4ef;
   border-radius: 16px;
   padding: 16px;
-  box-shadow: 0 20px 48px rgba(2, 6, 23, 0.45);
+  box-shadow: 0 10px 24px rgba(11, 58, 87, 0.08);
 }
 
 .card h3,
 .card h4 {
   margin: 0 0 12px;
-  color: #f8fafc;
-}
-
-.inputCard {
-  margin-top: 16px;
-}
-
-.quickCard {
-  margin-top: 16px;
+  color: #0e4567;
 }
 
 .splitAction {
@@ -120,31 +138,41 @@ label {
   font-weight: 600;
   display: block;
   margin-bottom: 8px;
-  color: #e2e8f0;
+  color: #29495d;
 }
 
 textarea,
 select,
-input[type='file'] {
+input[type='file'],
+input[type='text'],
+input[type='password'] {
   width: 100%;
-  border: 1px solid rgba(148, 163, 184, 0.35);
+  border: 1px solid #c5dbe8;
   border-radius: 10px;
   padding: 11px;
   font-size: 14px;
-  color: #e2e8f0;
-  background: rgba(15, 23, 42, 0.85);
+  color: #15384d;
+  background: #f9fcfe;
+}
+
+textarea:focus,
+select:focus,
+input:focus {
+  outline: none;
+  border-color: #4e9ec8;
+  box-shadow: 0 0 0 3px rgba(94, 182, 223, 0.2);
 }
 
 button {
   margin-top: 10px;
   border: 0;
   border-radius: 10px;
-  background: linear-gradient(120deg, #2563eb, #0ea5e9);
+  background: linear-gradient(120deg, #0f4c75, #3282b8);
   color: #fff;
   padding: 10px 15px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 10px 24px rgba(14, 165, 233, 0.35);
+  box-shadow: 0 8px 18px rgba(15, 76, 117, 0.2);
 }
 
 button:disabled {
@@ -156,25 +184,25 @@ button:disabled {
   margin-top: 16px;
   padding: 10px;
   border-radius: 10px;
-  background: rgba(127, 29, 29, 0.3);
-  color: #fecaca;
-  border: 1px solid rgba(252, 165, 165, 0.45);
+  background: #fff1f2;
+  color: #9f1239;
+  border: 1px solid #fecdd3;
 }
 
 .success {
   margin-top: 16px;
   padding: 10px;
   border-radius: 10px;
-  background: rgba(21, 128, 61, 0.25);
-  color: #bbf7d0;
-  border: 1px solid rgba(74, 222, 128, 0.45);
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
 }
 
 .mono {
   white-space: pre-wrap;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 13px;
-  color: #cbd5e1;
+  color: #355469;
 }
 
 .ingredientList {
@@ -187,40 +215,41 @@ button:disabled {
 }
 
 .ingredientChip {
-  background: rgba(30, 64, 175, 0.22);
-  border: 1px solid rgba(96, 165, 250, 0.35);
+  background: #ecf7ff;
+  border: 1px solid #bde4f7;
   border-radius: 999px;
   padding: 6px 10px;
   font-size: 12px;
-  color: #dbeafe;
+  color: #155074;
 }
 
 .tableWrap {
   overflow-x: auto;
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  border: 1px solid #d5e7f0;
   border-radius: 12px;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
+  background: #ffffff;
 }
 
 thead {
-  background: rgba(30, 41, 59, 0.85);
+  background: #edf6fb;
 }
 
 th,
 td {
   text-align: left;
   padding: 10px;
-  border-bottom: 1px solid rgba(100, 116, 139, 0.25);
+  border-bottom: 1px solid #e2edf4;
   font-size: 14px;
-  color: #e2e8f0;
+  color: #183f57;
 }
 
 tbody tr:hover {
-  background: rgba(30, 41, 59, 0.45);
+  background: #f7fcff;
 }
 
 .metricsGrid {
@@ -234,8 +263,8 @@ tbody tr:hover {
 }
 
 .metricBox {
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(100, 116, 139, 0.35);
+  background: #f8fcff;
+  border: 1px solid #d6e7f1;
   border-radius: 12px;
   padding: 12px;
   display: flex;
@@ -244,29 +273,29 @@ tbody tr:hover {
 }
 
 .metricBox span {
-  color: #94a3b8;
+  color: #5f7d92;
   font-size: 12px;
 }
 
 .metricBox strong {
-  color: #f8fafc;
+  color: #0f4c75;
   font-size: 1.1rem;
 }
 
 .decisionYes {
-  color: #86efac !important;
+  color: #047857 !important;
 }
 
 .decisionNo {
-  color: #fca5a5 !important;
+  color: #be123c !important;
 }
 
 .equationBox {
   margin: 8px 0 14px;
   padding: 12px;
   border-radius: 12px;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  background: rgba(2, 132, 199, 0.1);
+  border: 1px solid #cde4f1;
+  background: #f7fbff;
 }
 
 .equationBox p {
@@ -310,9 +339,9 @@ tbody tr:hover {
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 12px;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  background: rgba(2, 132, 199, 0.15);
-  color: #bae6fd;
+  border: 1px solid #b8e0f3;
+  background: #eaf8ff;
+  color: #0f587e;
 }
 
 .adminControls {
@@ -341,7 +370,7 @@ tbody tr:hover {
 }
 
 .secondaryBtn {
-  background: rgba(71, 85, 105, 0.85);
+  background: #4f6f83;
   box-shadow: none;
 }
 
@@ -354,21 +383,21 @@ tbody tr:hover {
 }
 
 .tone-safe {
-  background: rgba(34, 197, 94, 0.2);
-  color: #bbf7d0;
-  border: 1px solid rgba(74, 222, 128, 0.45);
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
 }
 
 .tone-moderate {
-  background: rgba(245, 158, 11, 0.2);
-  color: #fde68a;
-  border: 1px solid rgba(251, 191, 36, 0.45);
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
 }
 
 .tone-high {
-  background: rgba(239, 68, 68, 0.22);
-  color: #fecaca;
-  border: 1px solid rgba(248, 113, 113, 0.45);
+  background: #ffe4e6;
+  color: #9f1239;
+  border: 1px solid #fda4af;
 }
 
 .riskBadge {
@@ -380,27 +409,27 @@ tbody tr:hover {
 }
 
 .risk-low {
-  background: rgba(34, 197, 94, 0.2);
-  color: #bbf7d0;
+  background: #dcfce7;
+  color: #166534;
 }
 
 .risk-medium {
-  background: rgba(245, 158, 11, 0.2);
-  color: #fde68a;
+  background: #fef3c7;
+  color: #92400e;
 }
 
 .risk-high {
-  background: rgba(239, 68, 68, 0.22);
-  color: #fecaca;
+  background: #ffe4e6;
+  color: #9f1239;
 }
 
 .risk-unknown {
-  background: rgba(148, 163, 184, 0.2);
-  color: #cbd5e1;
+  background: #e2e8f0;
+  color: #334155;
 }
 
 .emptyText {
-  color: #94a3b8;
+  color: #5d788b;
   margin: 0;
 }
 

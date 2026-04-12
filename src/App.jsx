@@ -301,10 +301,15 @@ function App() {
       <div className="container">
         <section className="hero">
           <div>
-            <h1>Smart Food Label Analyzer</h1>
-            <p className="subtitle">AI-powered ingredient intelligence with safety scoring and explainable risk profiling.</p>
+            <h1>Clinical Diet Label Intelligence</h1>
+            <p className="subtitle">Doctor-friendly ingredient risk screening with evidence-backed safety insights for diet-focused care.</p>
+            <div className="heroMeta">
+              <span className="heroMetaChip">Evidence-first output</span>
+              <span className="heroMetaChip">Profile-aware risk scoring</span>
+              <span className="heroMetaChip">Nutrition treatment support</span>
+            </div>
           </div>
-          <div className="heroPill">React + Python API</div>
+          <div className="heroPill">Clinical Support UI</div>
         </section>
 
         <section className="viewTabs">
@@ -312,19 +317,19 @@ function App() {
             className={`tabBtn ${activeView === VIEW_MODES.ANALYZER ? 'tabActive' : ''}`}
             onClick={() => setActiveView(VIEW_MODES.ANALYZER)}
           >
-            Analyzer
+            Clinical Analyzer
           </button>
           <button
             className={`tabBtn ${activeView === VIEW_MODES.CONTRIBUTIONS ? 'tabActive' : ''}`}
             onClick={() => setActiveView(VIEW_MODES.CONTRIBUTIONS)}
           >
-            User Contributions
+            Diet Dataset Curation
           </button>
           <button
             className={`tabBtn ${activeView === VIEW_MODES.ADMIN ? 'tabActive' : ''}`}
             onClick={() => setActiveView(VIEW_MODES.ADMIN)}
           >
-            Admin Review
+            Clinical Admin Review
           </button>
         </section>
 
@@ -332,8 +337,8 @@ function App() {
           <>
             <section className="gridTwo">
           <div className="card inputCard">
-            <h3>Input Studio</h3>
-            <label>Consumer Profile</label>
+            <h3>Clinical Intake</h3>
+            <label>Patient Profile</label>
             <select value={profile} onChange={(event) => setProfile(event.target.value)}>
               {PROFILES.map((item) => (
                 <option key={item} value={item}>
@@ -344,34 +349,34 @@ function App() {
 
             <div className="splitAction">
               <div>
-                <h4>Analyze by Text</h4>
+                <h4>Analyze Diet Label Text</h4>
                 <textarea
                   rows={6}
-                  placeholder="Paste ingredient label text here"
+                  placeholder="Paste ingredient panel text from diet product"
                   value={textInput}
                   onChange={(event) => setTextInput(event.target.value)}
                 />
                 <button onClick={handleAnalyzeText} disabled={loading}>
-                  {loading ? 'Analyzing...' : 'Analyze Text'}
+                  {loading ? 'Analyzing...' : 'Run Text Analysis'}
                 </button>
               </div>
 
               <div>
-                <h4>Analyze by Image</h4>
+                <h4>Analyze Diet Label Image</h4>
                 <input
                   type="file"
                   accept="image/*"
                   onChange={(event) => setImageFile(event.target.files?.[0] || null)}
                 />
                 <button onClick={handleAnalyzeImage} disabled={loading}>
-                  {loading ? 'Analyzing...' : 'Analyze Image'}
+                  {loading ? 'Analyzing...' : 'Run Image Analysis'}
                 </button>
               </div>
             </div>
           </div>
 
           <div className="card quickCard">
-            <h3>Quick Highlights</h3>
+            <h3>Clinical Summary</h3>
             {hasResult ? (
               <div className="metricsGrid">
                 <div className="metricBox">
@@ -402,15 +407,19 @@ function App() {
                     {result.analysis.consumption_status}
                   </strong>
                 </div>
+                <div className="metricBox metricWide">
+                  <span>Inference Backend</span>
+                  <strong>{result.analysis?.model_backend || 'classic'}</strong>
+                </div>
               </div>
             ) : (
-              <p className="emptyText">Run text or image analysis to view intelligence metrics.</p>
+              <p className="emptyText">Run text or image analysis to generate a clinical summary.</p>
             )}
           </div>
             </section>
 
             <section className="card modelCard">
-          <h3>Model Intelligence</h3>
+          <h3>Model Performance Dashboard</h3>
           {metricsError && <p className="emptyText">{metricsError}</p>}
           {modelMetrics?.available ? (
             <>
@@ -439,7 +448,7 @@ function App() {
               </div>
             </>
           ) : (
-            <p className="emptyText">Train model to view leaderboard metrics.</p>
+            <p className="emptyText">Train models to view performance leaderboard metrics.</p>
           )}
             </section>
 
@@ -447,10 +456,10 @@ function App() {
 
             {result && (
           <div className="card">
-            <h3>Result</h3>
+            <h3>Clinical Report</h3>
             {result.ocr_text && (
               <div>
-                <strong>OCR Text:</strong>
+                <strong>Extracted Label Text:</strong>
                 <p className="mono">{result.ocr_text}</p>
               </div>
             )}
@@ -468,7 +477,7 @@ function App() {
               <>
                 {safety && (
                   <div className="equationBox">
-                    <h4>Safety Equation</h4>
+                    <h4>Clinical Risk Equation</h4>
                     <p className="mono">{safety.equation}</p>
                     <p>
                       <strong>Final Risk:</strong> {safety.final_risk} · <strong>Safety%:</strong> {safety.safety_percent}
@@ -482,7 +491,7 @@ function App() {
                 {result.analysis?.diagnostics && (
                   <div className="diagnosticsGrid">
                     <div className="equationBox">
-                      <h4>Why This Decision?</h4>
+                      <h4>Clinical Rationale</h4>
                       <ul>
                         {(result.analysis.diagnostics.reasons || []).map((reason, idx) => (
                           <li key={`reason-${idx}`}>{reason}</li>
@@ -490,7 +499,7 @@ function App() {
                       </ul>
                     </div>
                     <div className="equationBox">
-                      <h4>Recommendations</h4>
+                      <h4>Diet Recommendations</h4>
                       <ul>
                         {(result.analysis.diagnostics.recommendations || []).map((item, idx) => (
                           <li key={`rec-${idx}`}>{item}</li>
@@ -506,7 +515,7 @@ function App() {
                   </div>
                 )}
 
-                <h4>Risk Details</h4>
+                <h4>Ingredient Risk Table</h4>
                 <div className="tableWrap">
                   <table>
                     <thead>
@@ -532,7 +541,7 @@ function App() {
                   </table>
                 </div>
 
-                <h4>Detected Compound Disease Links</h4>
+                <h4>Compound-Disease Evidence</h4>
                 <div className="tableWrap">
                   <table>
                     <thead>
@@ -575,12 +584,12 @@ function App() {
 
         {activeView === VIEW_MODES.CONTRIBUTIONS && (
           <section className="card">
-            <h3>Edit Detected Ingredients and Save</h3>
-            <p className="emptyText">Detected unknown names are editable. Fill required fields and submit to save directly in dataset.</p>
+            <h3>Diet Dataset Curation</h3>
+            <p className="emptyText">Edit unknown ingredients from analysis and submit validated nutrition metadata for model improvement.</p>
 
             <div className="equationBox">
-              <h4>Submit Single Contribution</h4>
-              <p className="emptyText">You can submit even one ingredient record to help improve your project dataset.</p>
+              <h4>Submit Single Clinical Contribution</h4>
+              <p className="emptyText">Add one verified ingredient record to strengthen future predictions.</p>
               <div className="adminGrid">
                 <input
                   type="text"
@@ -615,7 +624,7 @@ function App() {
             </div>
 
             {!detectedDraftRows.length ? (
-              <p className="emptyText">Run analyzer first, then open this page to edit detected unknown ingredients.</p>
+              <p className="emptyText">Run analysis first, then return here to curate detected unknown ingredients.</p>
             ) : (
               <div className="tableWrap">
                 <table>
@@ -670,7 +679,7 @@ function App() {
             )}
 
             <button onClick={submitDetectedEdits} disabled={submissionLoading || !detectedDraftRows.length}>
-              {submissionLoading ? 'Saving...' : 'Save to Dataset'}
+              {submissionLoading ? 'Saving...' : 'Save Curated Entries'}
             </button>
 
             {submissionMessage && <div className="success">{submissionMessage}</div>}
@@ -680,8 +689,8 @@ function App() {
 
         {activeView === VIEW_MODES.ADMIN && (
           <section className="card">
-            <h3>Admin Unknown Entry Review</h3>
-            <p className="emptyText">Review pending user submissions after research, then approve or reject.</p>
+            <h3>Clinical Admin Review Queue</h3>
+            <p className="emptyText">Review pending ingredient submissions, then approve or reject with validated risk context.</p>
 
             <div className="adminControls">
               <input
